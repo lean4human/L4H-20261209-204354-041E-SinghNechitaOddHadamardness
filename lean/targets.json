@@ -9,5 +9,34 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-204354-041E-SinghNechitaOddHadamardness",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For a $d\\times d$ sign matrix $C$, let its Hadamardness be\n$$\n\\mathfrak h(C)=\\operatorname{Tr}[(CC^{\\mathsf T})^2]\n=\\sum_{i,j=1}^{d}\\left(\\sum_{k=1}^{d} C_{ik}C_{jk}\\right)^2.\n$$\n\nDoes every positive odd integer $d$ satisfy\n$$\n\\min_{C\\in\\{-1,1\\}^{d\\times d}}\\mathfrak h(C)=d^3+d(d-1)?\n$$\nIn other words, does some sign matrix of order $d$ attain this value, with every sign matrix of that order having Hadamardness at least this value?",
+          "title": "Singh–Nechita conjecture on the minimum Hadamardness of odd-order sign matrices",
+          "value": "For odd order, each distinct-row inner product is odd. The proposed minimum would be attained exactly when all those inner products have absolute value $1$. For $d>1$, minimizing this trace also maximizes the entangling power of real dual orthogonal LDUI operators in dimension $d$."
+        },
+        "zh": {
+          "statement": "对 $d\\times d$ 符号矩阵 $C$，定义其 Hadamard 度为\n$$\n\\mathfrak h(C)=\\operatorname{Tr}[(CC^{\\mathsf T})^2]\n=\\sum_{i,j=1}^{d}\\left(\\sum_{k=1}^{d} C_{ik}C_{jk}\\right)^2.\n$$\n\n对每个正奇数 $d$，是否都有\n$$\n\\min_{C\\in\\{-1,1\\}^{d\\times d}}\\mathfrak h(C)=d^3+d(d-1)?\n$$\n也就是说，是否存在一个 $d$ 阶符号矩阵达到此值，且每个 $d$ 阶符号矩阵的 Hadamard 度都至少为此值？",
+          "title": "Singh–Nechita 奇数阶符号矩阵的最小 Hadamard 度猜想",
+          "value": "在奇数阶，每对不同行的内积都是奇数。达到猜想所给的最小值恰好要求这些内积的绝对值都为 $1$。当 $d>1$ 时，最小化此迹也给出维数 $d$ 下实双正交 LDUI 算符的最大纠缠能力。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Satvik Singh",
+          "Ion Nechita"
+        ],
+        "locator": "§6, p. 16, first paragraph immediately after Table 1, before §7. Definition in Eq. (32), p. 15.",
+        "path": "README.md",
+        "prior_credit": "Singh and Nechita proposed the all-odd-order formula in arXiv:2112.11123v1. Their Table 1 records attaining examples at orders 3 and 5. TrureTuring later formalized a refutation at order 9 in D5.S3.Quantum.Matrix.SinghNechitaOddHadamardnessRefutation.result.",
+        "revision": "10667d7dfc0aa4b86aad9b28cf474612a1a8016e",
+        "sha256": "ac039505463140a8f6c784f290a1a98513d78d52ab87886894ac9006ef0c72b2"
+      },
+      "state": "preparing",
+      "target_digest": "eee8a0cf1dbbe28134c10cd81db414bfce41ac0c1955056585b4e8eff7dd810c"
+    }
+  }
 }
