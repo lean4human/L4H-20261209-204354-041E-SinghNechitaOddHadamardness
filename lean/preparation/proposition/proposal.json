@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Every matrix entry is either $-1$ or $1$.",
+      "id": "sign_domain",
+      "lean_fragment": "def SinghNechitaOddHadamardness.IsSignMatrix {d : ℕ}\n    (c : Matrix (Fin d) (Fin d) ℤ) : Prop :=\n  ∀ i j, c i j = 1 ∨ c i j = -1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a $d\\times d$ sign matrix $C$, let its Hadamardness be\n$$\n\\mathfrak h(C)=\\operatorname{Tr}[(CC^{\\mathsf T})^2]\n=\\sum_{i,j=1}^{d}\\left(\\sum_{k=1}^{d} C_{ik}C_{jk}\\right)^2.\n$$",
+      "id": "hadamardness",
+      "lean_fragment": "def SinghNechitaOddHadamardness.hadamardness {d : ℕ}\n    (c : Matrix (Fin d) (Fin d) ℤ) : ℤ :=\n  Matrix.trace ((c * cᵀ) * (c * cᵀ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does every positive odd integer $d$ satisfy\n$$\n\\min_{C\\in\\{-1,1\\}^{d\\times d}}\\mathfrak h(C)=d^3+d(d-1)?\n$$",
+      "id": "odd_orders",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ d : ℕ, Odd d →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "does some sign matrix of order $d$ attain this value",
+      "id": "attainment",
+      "lean_fragment": "∃ c : Matrix (Fin d) (Fin d) ℤ,\n      SinghNechitaOddHadamardness.IsSignMatrix c ∧\n      SinghNechitaOddHadamardness.hadamardness c = ((d ^ 3 + d * (d - 1) : ℕ) : ℤ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "with every sign matrix of that order having Hadamardness at least this value?",
+      "id": "lower_bound",
+      "lean_fragment": "∀ b : Matrix (Fin d) (Fin d) ℤ, SinghNechitaOddHadamardness.IsSignMatrix b →\n        ((d ^ 3 + d * (d - 1) : ℕ) : ℤ) ≤ SinghNechitaOddHadamardness.hadamardness b",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-10667d7dfc0aa4b86aad9b28cf474612a1a8016e",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target encodes the authors’ conjecture for every positive odd order using integer sign matrices and the exact Gram trace, with both an attaining witness and a universal lower bound.",
+      "credit": "Satvik Singh and Ion Nechita proposed the formula in arXiv:2112.11123v1, Section 6, p. 16, immediately after Table 1. The fixed TrureTuring declaration later refutes it at order nine.",
+      "motivation": "For real dual orthogonal LDUI operators of order greater than one, the entangling power increases as the Hadamardness of the associated sign matrix decreases. The conjectured value would require all distinct-row inner products to have absolute value one.",
+      "statement": "For a $d\\times d$ sign matrix $C$, let its Hadamardness be\n$$\n\\mathfrak h(C)=\\operatorname{Tr}[(CC^{\\mathsf T})^2]\n=\\sum_{i,j=1}^{d}\\left(\\sum_{k=1}^{d} C_{ik}C_{jk}\\right)^2.\n$$\n\nDoes every positive odd integer $d$ satisfy\n$$\n\\min_{C\\in\\{-1,1\\}^{d\\times d}}\\mathfrak h(C)=d^3+d(d-1)?\n$$\nIn other words, does some sign matrix of order $d$ attain this value, with every sign matrix of that order having Hadamardness at least this value?",
+      "title": "Singh–Nechita conjecture on the minimum Hadamardness of odd-order sign matrices"
+    },
+    "zh": {
+      "contribution": "Lean 用整数精确表示符号矩阵及其行 Gram 矩阵平方的迹，对每个正奇数阶同时要求存在达到给定值的矩阵，并要求该值是同阶所有符号矩阵的下界。",
+      "credit": "Satvik Singh 和 Ion Nechita 在 arXiv:2112.11123v1 第 6 节第 16 页表 1 后提出该猜想。固定的 TrureTuring 声明后来在九阶否证了它。",
+      "motivation": "在维数大于一时，实双正交 LDUI 算符的纠缠能力随对应符号矩阵的 Hadamard 度降低而增大。达到猜想值要求每对不同行的内积绝对值为一。",
+      "statement": "对 $d\\times d$ 符号矩阵 $C$，定义其 Hadamard 度为\n$$\n\\mathfrak h(C)=\\operatorname{Tr}[(CC^{\\mathsf T})^2]\n=\\sum_{i,j=1}^{d}\\left(\\sum_{k=1}^{d} C_{ik}C_{jk}\\right)^2.\n$$\n\n对每个正奇数 $d$，是否都有\n$$\n\\min_{C\\in\\{-1,1\\}^{d\\times d}}\\mathfrak h(C)=d^3+d(d-1)?\n$$\n也就是说，是否存在一个 $d$ 阶符号矩阵达到此值，且每个 $d$ 阶符号矩阵的 Hadamard 度都至少为此值？",
+      "title": "Singh–Nechita 奇数阶符号矩阵的最小 Hadamard 度猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-204354-041E-SinghNechitaOddHadamardness",
+  "review_scope": {
+    "boundary_cases": "Order zero and even orders are excluded by Odd d. At order one the natural subtraction is zero, both signs have trace one, and there are no distinct-row constraints.",
+    "correspondence": {
+      "conclusion": "For each allowed order, the target requires an admissible matrix to attain the displayed value and requires that value to bound the Hadamardness of every admissible matrix from below.",
+      "correspondence": "The two conjuncts express exactly the minimum equality. Symmetry of the real row Gram matrix gives the README sum of squares of all row inner products. The diagonal squares contribute d cubed and, in odd order, off-diagonal squares are at least one. Equality is equivalent to their all being one.",
+      "definitions": "The source’s Eq. (32) defines Hadamardness by the squared row Gram trace for a sign matrix. On real signs the adjoint is the transpose, and the trace and row inner products are evaluated exactly over the integers in Lean.",
+      "hypotheses": "The order is a positive odd integer. The entries of both the attaining matrix and each comparison sign matrix belong to the set containing minus one and one.",
+      "reviewer": "site-review-WqtZxyqiXuw26dH8QgzLSoSMcuQQ88RjB4RiqyeUTOQ",
+      "scope": "The frozen proposition is the authors’ full all-odd-order conjecture. Table 1 records examples at orders three and five. The broader Hadamardness question in Section 8 and the real Hadamard existence problem are separate.",
+      "source_statement": "In arXiv:2112.11123v1, p. 16 after Table 1, Singh and Nechita conjecture that the minimum Hadamardness of sign matrices of order d is d cubed plus d times the quantity d minus one for every odd order."
+    },
+    "dependencies": "The frozen file imports Mathlib and defines its sign and trace predicates locally. The paper supplies the definition and conjecture. The separate disproof citation uses the fixed upstream declaration.",
+    "domains": "The dimensions are natural numbers satisfying Odd d. Rows and columns are indexed by Fin d, and the entries lie in the integers with a predicate selecting precisely the two real signs.",
+    "nonvacuity": "Every positive odd order admits the all-ones sign matrix, and the set of sign matrices at each fixed order is finite. The claim specifies a concrete attained value for its minimum.",
+    "preparer": "site-publication-10667d7dfc0aa4b86aad9b28cf474612a1a8016e",
+    "reviewer": "site-review-WqtZxyqiXuw26dH8QgzLSoSMcuQQ88RjB4RiqyeUTOQ",
+    "source_sha256": "ac039505463140a8f6c784f290a1a98513d78d52ab87886894ac9006ef0c72b2",
+    "target_digest": "eee8a0cf1dbbe28134c10cd81db414bfce41ac0c1955056585b4e8eff7dd810c"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Satvik Singh",
+      "Ion Nechita"
+    ],
+    "locator": "§6, p. 16, first paragraph immediately after Table 1, before §7. Definition in Eq. (32), p. 15.",
+    "path": "README.md",
+    "prior_credit": "Singh and Nechita proposed the all-odd-order formula in arXiv:2112.11123v1. Their Table 1 records attaining examples at orders 3 and 5. TrureTuring later formalized a refutation at order 9 in D5.S3.Quantum.Matrix.SinghNechitaOddHadamardnessRefutation.result.",
+    "revision": "10667d7dfc0aa4b86aad9b28cf474612a1a8016e",
+    "sha256": "ac039505463140a8f6c784f290a1a98513d78d52ab87886894ac9006ef0c72b2"
+  },
+  "source_digest": "ac039505463140a8f6c784f290a1a98513d78d52ab87886894ac9006ef0c72b2",
+  "sources": {
+    "README.md": {
+      "sha256": "ac039505463140a8f6c784f290a1a98513d78d52ab87886894ac9006ef0c72b2"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Matrix\n\ndef SinghNechitaOddHadamardness.IsSignMatrix {d : ℕ}\n    (c : Matrix (Fin d) (Fin d) ℤ) : Prop :=\n  ∀ i j, c i j = 1 ∨ c i j = -1\n\ndef SinghNechitaOddHadamardness.hadamardness {d : ℕ}\n    (c : Matrix (Fin d) (Fin d) ℤ) : ℤ :=\n  Matrix.trace ((c * cᵀ) * (c * cᵀ))\n\ndef wishpool_target_prop : Prop :=\n  ∀ d : ℕ, Odd d →\n    ∃ c : Matrix (Fin d) (Fin d) ℤ,\n      SinghNechitaOddHadamardness.IsSignMatrix c ∧\n      SinghNechitaOddHadamardness.hadamardness c = ((d ^ 3 + d * (d - 1) : ℕ) : ℤ) ∧\n      ∀ b : Matrix (Fin d) (Fin d) ℤ, SinghNechitaOddHadamardness.IsSignMatrix b →\n        ((d ^ 3 + d * (d - 1) : ℕ) : ℤ) ≤ SinghNechitaOddHadamardness.hadamardness b\n",
+    "state": "preparing",
+    "target_digest": "eee8a0cf1dbbe28134c10cd81db414bfce41ac0c1955056585b4e8eff7dd810c"
+  },
+  "target_id": "proposition"
+}
