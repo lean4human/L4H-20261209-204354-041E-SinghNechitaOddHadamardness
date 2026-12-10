@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At order one the predicate tests the sole entry. The odd-order quantifier in the target excludes order zero.",
+      "clause": "sign_domain",
+      "conclusion": "Every real sign matrix has a unique integer representative with the same entries, and every integer matrix satisfying the predicate represents a real sign matrix.",
+      "definitions": "Fin d indexes both coordinates and the disjunction restricts the integer entries to the two real signs in Eq. (32).",
+      "dependencies": "Mathlib supplies finite indices and integer matrices. The sign predicate is defined locally.",
+      "hypotheses": "The entry condition is imposed on the attaining matrix and on each matrix tested for the lower bound.",
+      "nonvacuity": "The all-ones matrix satisfies the entry condition in every allowed order.",
+      "quantifiers": "For a fixed order, the predicate quantifies over every row and column index in Fin d.",
+      "scope_and_credit": "The sign-matrix domain comes from the definition preceding Singh and Nechita’s Eq. (32).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For order one, each admissible matrix has row Gram entry one and the trace is one.",
+      "clause": "hadamardness",
+      "conclusion": "Lean takes the trace after multiplying the row Gram matrix by itself. The README expansion includes all ordered pairs of rows and sums over every column.",
+      "definitions": "For real signs the adjoint is the transpose. The row Gram matrix is symmetric, so the trace of its square is the sum of the squares of all row inner products.",
+      "dependencies": "The trace, product, and transpose are Mathlib matrix operations on the same two finite index sets.",
+      "hypotheses": "Integer addition and multiplication preserve the real calculation exactly on sign entries, including the Gram entries and the trace.",
+      "nonvacuity": "The expression is defined on every sign matrix, and the all-ones matrix gives an admissible input in every positive odd order.",
+      "quantifiers": "The definition takes one square matrix at a fixed natural order, with the sign condition supplied by the proposition.",
+      "scope_and_credit": "This is the measure defined in Eq. (32) on p. 15 for real sign matrices, with the terminology following the equation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The implication includes d = 1 and every larger odd order. It excludes zero and all even orders.",
+      "clause": "odd_orders",
+      "conclusion": "Each positive odd order must satisfy both the attainment equality and the universal lower bound.",
+      "definitions": "An odd natural is positive and identifies exactly one positive odd integer in the statement.",
+      "dependencies": "The target uses natural-number parity and finite matrix indices from Mathlib.",
+      "hypotheses": "Odd d is the sole restriction on the order. The square matrix has d rows and d columns.",
+      "nonvacuity": "The domain contains one and every natural of the form two times a natural plus one.",
+      "quantifiers": "Lean universally quantifies over natural d and makes the remaining assertion conditional on Odd d.",
+      "scope_and_credit": "In the paragraph after Table 1, Singh and Nechita extend the proposed formula to all odd orders. The table illustrates orders three and five.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Odd d implies d is at least one, so natural subtraction in d minus one has the intended value, including zero at d = 1.",
+      "clause": "attainment",
+      "conclusion": "The witness has Hadamardness equal to the displayed value d cubed plus d times the quantity d minus one.",
+      "definitions": "The right side is the integer image of the natural expression d cubed plus d times the quantity d minus one.",
+      "dependencies": "Attainment uses the local sign and trace definitions and the natural-to-integer cast from Mathlib.",
+      "hypotheses": "The witness is square, has entries in the two signs, and belongs to the order already restricted by Odd d.",
+      "nonvacuity": "The all-ones matrix shows the witness domain is inhabited. In order one it also attains the proposed value one.",
+      "quantifiers": "For each odd d, the proposition requires some matrix c of that order. A witness may depend on d.",
+      "scope_and_credit": "Attainment formalizes the word minimum in the p. 16 conjecture. The cited TrureTuring result later obstructs this equality at order nine.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For d = 1 the bound is one and both signs have Hadamardness one. Even orders and zero lie outside the outer implication.",
+      "clause": "lower_bound",
+      "conclusion": "The proposed value is less than or equal to the Hadamardness of each admissible b. Together with attainment this is the asserted minimum.",
+      "definitions": "The left side of the inequality is the same cast of the proposed minimum used in the equality for c.",
+      "dependencies": "The clause uses the local Hadamardness and sign predicates and the usual order on the integers.",
+      "hypotheses": "The lower bound is conditional on IsSignMatrix b. It imposes no further condition on b or on its relationship to c.",
+      "nonvacuity": "For each odd d there is at least one sign matrix, since every entry can be chosen to be one.",
+      "quantifiers": "For the same fixed odd order the proposition ranges over every square integer matrix b and tests each sign matrix.",
+      "scope_and_credit": "The inequality is the lower-bound half of the numerical minimum asserted by Singh and Nechita after Table 1.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "c145aaeec1cd6f016c24da27cb363362cef2ccf64c5eee4f1881440caa007097",
+  "repository": "lean4human/L4H-20261209-204354-041E-SinghNechitaOddHadamardness",
+  "reviewer_operation": "site-review-WqtZxyqiXuw26dH8QgzLSoSMcuQQ88RjB4RiqyeUTOQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README restates Eq. (32) and the conjecture in the first paragraph after Table 1. The source clauses cover the two admissible signs, the exact trace, the universal odd order, and each half of the asserted minimum. Absolute unit correlation of distinct rows is equivalent to attaining the displayed number by the diagonal and odd off-diagonal square contributions. The Lean target preserves that minimum and its quantifier over all positive odd orders.",
+  "source_digest": "ac039505463140a8f6c784f290a1a98513d78d52ab87886894ac9006ef0c72b2",
+  "target_id": "proposition"
+}
